@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twotter | Sunstone RolePlay</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">T</div>
+        <div>
+          <h1>Twotter</h1>
+          <p>Sunstone RolePlay Social Hub</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-view="home">Home</button>
+        <button class="nav-btn" data-view="profile">My Profile</button>
+        <button class="nav-btn" data-view="members">Members</button>
+        <button class="nav-btn" data-view="rules">Twotter Rules</button>
+      </nav>
+
+      <div class="user-card" id="sidebarUser">
+        <p class="muted">Not signed in</p>
+      </div>
+
+      <button class="primary-btn full" id="openComposer">Create Twott</button>
+      <button class="ghost-btn full" id="logoutBtn" hidden>Log Out</button>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Home</h2>
+          <p id="pageSubtitle">Latest Twotts from Sunstone RolePlay members.</p>
+        </div>
+        <div class="top-actions">
+          <input id="searchInput" type="search" placeholder="Search Twotts..." />
+          <button class="secondary-btn" id="authToggle">Sign In / Register</button>
+        </div>
+      </header>
+
+      <section class="notice">
+        <strong>Sunstone RolePlay Twotter</strong>
+        <span>Post updates, share RP moments, recruit for scenes, and connect with the community.</span>
+      </section>
+
+      <section id="authPanel" class="auth-panel hidden">
+        <div class="auth-grid">
+          <form id="registerForm" class="card form-card">
+            <h3>Create Account</h3>
+            <label>Display Name
+              <input type="text" id="regName" required minlength="2" maxlength="24" placeholder="Example: Hunter" />
+            </label>
+            <label>Username
+              <input type="text" id="regUsername" required minlength="3" maxlength="18" placeholder="sunstone_user" />
+            </label>
+            <label>Password
+              <input type="password" id="regPassword" required minlength="4" placeholder="Create password" />
+            </label>
+            <label>Role / Department
+              <select id="regRole">
+                <option>Member</option>
+                <option>Staff</option>
+                <option>Law Enforcement</option>
+                <option>Fire & EMS</option>
+                <option>Civilian</option>
+                <option>Business Owner</option>
+              </select>
+            </label>
+            <button class="primary-btn" type="submit">Register</button>
+          </form>
+
+          <form id="loginForm" class="card form-card">
+            <h3>Sign In</h3>
+            <label>Username
+              <input type="text" id="loginUsername" required placeholder="sunstone_user" />
+            </label>
+            <label>Password
+              <input type="password" id="loginPassword" required placeholder="Password" />
+            </label>
+            <button class="primary-btn" type="submit">Sign In</button>
+            <p class="small muted">Accounts are saved on this device/browser only.</p>
+          </form>
+        </div>
+      </section>
+
+      <section id="composer" class="composer card hidden">
+        <div class="composer-head">
+          <h3>New Twott</h3>
+          <button class="icon-btn" id="closeComposer">×</button>
+        </div>
+        <textarea id="twottText" maxlength="280" placeholder="What's happening in Sunstone RolePlay?"></textarea>
+        <div class="composer-footer">
+          <span id="charCount">0 / 280</span>
+          <button class="primary-btn" id="postTwott">Post Twott</button>
+        </div>
+      </section>
+
+      <section id="content"></section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
